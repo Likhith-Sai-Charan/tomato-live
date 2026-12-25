@@ -71,7 +71,7 @@ See [`.env.example`](.env.example). Key variables:
 | M6: Signed payment webhook & replay protection | Implemented | Constant-time HMAC-SHA256 verification, 300s tolerance, `webhook_events` deduplication |
 | M7: Grounded AI support | Implemented | Deterministic DB-backed answers; no invented statuses (no external LLM wired yet) |
 | G1: Integration tests (Testcontainers) | Pending | End-to-end API flows verified via PowerShell script |
-| G2: Simulator (200 orders / 100 riders) | Pending | Planned next |
+| G2: Simulator (200 orders / 100 riders) | Implemented | `python scripts/simulate.py` — 200/200 assigned across 100/100 riders in 42.0s, 0 double assignments, 0 over-capacity, 5x concurrent accept race: 1 win / 4 rejected |
 | Bonus: Batching / surge pricing / rate limiting | Not started | Planned next |
 
 ## Payment Webhook Signing Example (Python)
@@ -104,4 +104,7 @@ print(r.status_code, r.text)
   - Fixed `support()` to report assigned riders while order status is `READY`, allowed `admin` on `GET /api/riders/:id/offers`, guarded `paymentWebhook()` SSE emit with `updated == 1`, added `CANCELLED` rules and atomic `AND status=?` updates in `status()`, and added SSE timeout/error cleanup.
   - Added RabbitMQ healthcheck to `docker-compose.yml` to eliminate startup race conditions.
   - Verified all flows end-to-end locally with PowerShell scripts (actors, idempotency, webhook timestamp/signature/replay, illegal transitions, cancellation, nearest-rider selection, support answers, and dynamic SSE ETA).
-  - Drafted `.env.example`, `ARCHITECTURE.md`, and updated `README.md` to match the codebase.
+  - Refactored single-file app into clean packages (config, security, dto, controller, service, worker).
+  - Added ctive + pendingForRider >= cap check in TomatoService.dispatch() to prevent overloading riders with pending offers (improved 100-rider / 200-order simulation from 185/200 in 71s to 200/200 in 42s).
+  - Added scripts/simulate.py concurrency load simulator.
+  - Drafted .env.example, ARCHITECTURE.md, and updated README.md to match the codebase.
