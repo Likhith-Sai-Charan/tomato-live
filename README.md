@@ -103,8 +103,7 @@ print(r.status_code, r.text)
   - Replaced hardcoded `8`-minute ETA with Haversine distance-based ETA in `location()` and `track()`.
   - Fixed `support()` to report assigned riders while order status is `READY`, allowed `admin` on `GET /api/riders/:id/offers`, guarded `paymentWebhook()` SSE emit with `updated == 1`, added `CANCELLED` rules and atomic `AND status=?` updates in `status()`, and added SSE timeout/error cleanup.
   - Added RabbitMQ healthcheck to `docker-compose.yml` to eliminate startup race conditions.
-  - Verified all flows end-to-end locally with PowerShell scripts (actors, idempotency, webhook timestamp/signature/replay, illegal transitions, cancellation, nearest-rider selection, support answers, and dynamic SSE ETA).
-  - Refactored single-file app into clean packages (config, security, dto, controller, service, worker).
-  - Added ctive + pendingForRider >= cap check in TomatoService.dispatch() to prevent overloading riders with pending offers (improved 100-rider / 200-order simulation from 185/200 in 71s to 200/200 in 42s).
-  - Added scripts/simulate.py concurrency load simulator.
-  - Drafted .env.example, ARCHITECTURE.md, and updated README.md to match the codebase.
+  - Refactored single-file app into clean packages (`config`, `security`, `dto`, `controller`, `service`, `worker`).
+  - Added `active + pendingForRider >= cap` check in `TomatoService.dispatch()` to prevent overloading riders with pending offers (improved 100-rider / 200-order simulation from 185/200 in 71s to 200/200 in 42s).
+  - Added `scripts/simulate.py` concurrency load simulator.
+  - Drafted `.env.example`, `ARCHITECTURE.md`, and updated `README.md` to match the codebase.
