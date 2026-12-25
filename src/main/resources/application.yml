@@ -1,0 +1,29 @@
+server:
+  port: ${PORT:8080}
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/tomato}
+    username: ${DATABASE_USER:tomato}
+    password: ${DATABASE_PASSWORD:tomato}
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+app:
+  jwt-secret: ${JWT_SECRET:tomato-live-dev-secret-key-change-this-32-bytes-minimum}
+  eval-enabled: ${EVAL_ENABLED:true}
+  webhook-secret: ${WEBHOOK_SECRET:whsec_aiopen_r2_test}
+  dispatch-radius-km: ${DISPATCH_RADIUS_KM:8}
+
+springdoc:
+  swagger-ui:
+    path: /docs
